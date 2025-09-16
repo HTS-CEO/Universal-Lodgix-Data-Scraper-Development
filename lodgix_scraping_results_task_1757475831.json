@@ -1,0 +1,312 @@
+[
+  {
+    "url": "https://13acrestribe.com",
+    "result": {
+      "SourceKey": {
+        "WebsiteDomain": "13acrestribe.com",
+        "OtherId": "unknown"
+      },
+      "ParseStatus": "Success",
+      "ListingCreated": "2025-09-10T08:44:07.719330",
+      "Title": "13 Acres Retreat Glamping & Mindfulness | Dripping Springs, Texas",
+      "Description": "13 Acres is a Mindfulness & Glamping Retreat center in the Texas Hill Country. We offer 7 glamping cabins as well as yoga & meditation classes.",
+      "PropertyType": "timeout",
+      "MonthsHosting": null,
+      "Sleeps": null,
+      "Bathrooms": null,
+      "Bedrooms": 4,
+      "Beds": 4,
+      "SqFt": 2,
+      "City": "Dripping Springs",
+      "StateCode": "TX",
+      "LocationAccuracy": "Specific",
+      "NumRatings": null,
+      "AverageRating": null,
+      "FullAddress": "802 Bell Springs Road",
+      "LatLon": {
+        "Latitude": 30.2828742,
+        "Longitude": -98.1030007
+      },
+      "HasPool": null,
+      "HasSki": null,
+      "Waterfront": null,
+      "HasFire": null,
+      "AllowsPets": null,
+      "PoolType": null,
+      "PetPolicy": null,
+      "PermitId": null,
+      "ThumbnailImageUrl": "https://static.wixstatic.com/media/bfcc84_a83f1286e8544941a38e5f3cbd0f9f0b~mv2.png",
+      "Rooms": [],
+      "Ammenities": [
+        {
+          "Category": "General",
+          "Values": [
+            {
+              "Title": "appMonitoring",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "assetsLoader",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "businessLogger",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "captcha",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "clickHandlerRegistrar",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "commonConfig",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "componentsLoader",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "componentsRegistry",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "consentPolicy",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "contentReflow",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "cyclicTabbing",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "dynamicPages",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "environmentWixCodeSdk",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "environment",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "locationWixCodeSdk",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "mpaNavigation",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "navigationManager",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "navigationPhases",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "ooi",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "pages",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "panorama",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "passwordProtectedPage",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "protectedPages",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "renderer",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "reporter",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "routerFetch",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "router",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "scrollRestoration",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "seoWixCodeSdk",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "seo",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "sessionManager",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "siteMembersWixCodeSdk",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "siteMembers",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "siteScrollBlocker",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "siteWixCodeSdk",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "speculationRules",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "ssrCache",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "stores",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "structureApi",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "thunderboltInitializer",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "tpaCommons",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "translations",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "usedPlatformApis",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "warmupData",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "windowMessageRegistrar",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "windowWixCodeSdk",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "wixCustomElementComponent",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "wixEmbedsApi",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "componentsReact",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "platform",
+              "Available": true,
+              "Subtitle": null
+            }
+          ]
+        }
+      ],
+      "AllImages": {
+        "CategoryId": null,
+        "CategoryName": "All Images",
+        "Images": [
+          {
+            "Url": "https://static.wixstatic.com/media/bfcc84_a83f1286e8544941a38e5f3cbd0f9f0b~mv2.png",
+            "AltText": ""
+          }
+        ],
+        "Highlights": []
+      },
+      "HouseRules": []
+    },
+    "timestamp": "2025-09-10T08:44:09.519492"
+  }
+]

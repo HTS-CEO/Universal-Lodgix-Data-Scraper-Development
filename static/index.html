@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lodgix Universal Property Scraper</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .progress-bar {
+            transition: width 0.3s ease;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div id="app">
+        <nav class="gradient-bg shadow-lg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-16">
+                    <div class="flex items-center">
+                        <i class="fas fa-home text-white text-2xl mr-3"></i>
+                        <h1 class="text-white text-xl font-bold">Lodgix Universal Property Scraper</h1>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <span class="text-white text-sm">v1.0.0</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-lg shadow-lg p-6 card-hover">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                            <i class="fas fa-cogs text-blue-600 mr-3"></i>
+                            Scraping Configuration
+                        </h2>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    <i class="fas fa-link mr-2"></i>
+                                    Property URLs
+                                </label>
+                                <textarea 
+                                    v-model="urls" 
+                                    rows="6" 
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                    placeholder="Enter property URLs (one per line)..."
+                                ></textarea>
+                                <p class="text-sm text-gray-500 mt-1">Enter one URL per line. The scraper will automatically detect the best extraction method.</p>
+                            </div>
+
+                            <div class="flex flex-wrap gap-2">
+                                <button 
+                                    @click="loadSampleSites" 
+                                    class="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition-colors flex items-center"
+                                >
+                                    <i class="fas fa-download mr-2"></i>
+                                    Load Sample Sites
+                                </button>
+                                <button 
+                                    @click="clearUrls" 
+                                    class="px-4 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700 transition-colors flex items-center"
+                                >
+                                    <i class="fas fa-trash mr-2"></i>
+                                    Clear All
+                                </button>
+                            </div>
+
+                            <div v-if="urls.trim()" class="bg-blue-50 border border-blue-200 rounded-md p-4">
+                                <div class="flex items-center">
+                                    <i class="fas fa-info-circle text-blue-600 mr-2"></i>
+                                    <span class="text-blue-800 font-medium">Ready to scrape <span v-text="urlCount"></span> properties</span>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-end">
+                                <button 
+                                    @click="startScraping" 
+                                    :disabled="!urls.trim() || isScraping"
+                                    class="px-8 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors flex items-center text-lg font-medium"
+                                >
+                                    <i v-if="!isScraping" class="fas fa-play mr-2"></i>
+                                    <i v-else class="fas fa-spinner fa-spin mr-2"></i>
+                                    <span v-if="isScraping">Scraping...</span>
+                                    <span v-else>Start Scraping</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div v-if="isScraping" class="mt-8 bg-white rounded-lg shadow-lg p-6 card-hover fade-in">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                            <i class="fas fa-chart-line text-green-600 mr-3"></i>
+                            Scraping Progress
+                        </h3>
+                        
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm font-medium text-gray-700">Progress</span>
+                                <span class="text-sm text-gray-500"><span v-text="progress.completed"></span> / <span v-text="progress.total"></span></span>
+                            </div>
+                            
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div 
+                                    class="bg-blue-600 h-3 rounded-full progress-bar"
+                                    :style="{ width: progressPercentage + '%' }"
+                                ></div>
+                            </div>
+                            
+                            <div class="text-center">
+                                <span class="text-2xl font-bold text-blue-600" v-text="Math.round(progressPercentage) + '%'"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div v-if="scrapingComplete" class="mt-8 bg-white rounded-lg shadow-lg p-6 card-hover fade-in">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                            <i class="fas fa-check-circle text-green-600 mr-3"></i>
+                            Scraping Complete
+                        </h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                            <div class="bg-green-50 border border-green-200 rounded-md p-4 text-center">
+                                <div class="text-2xl font-bold text-green-600" v-text="successCount"></div>
+                                <div class="text-sm text-green-800">Successful</div>
+                            </div>
+                            <div class="bg-red-50 border border-red-200 rounded-md p-4 text-center">
+                                <div class="text-2xl font-bold text-red-600" v-text="errorCount"></div>
+                                <div class="text-sm text-red-800">Failed</div>
+                            </div>
+                            <div class="bg-blue-50 border border-blue-200 rounded-md p-4 text-center">
+                                <div class="text-2xl font-bold text-blue-600" v-text="totalCount"></div>
+                                <div class="text-sm text-blue-800">Total</div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3">
+                            <button 
+                                @click="downloadResults" 
+                                class="px-6 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition-colors flex items-center"
+                            >
+                                <i class="fas fa-download mr-2"></i>
+                                Download Results
+                            </button>
+                            <button 
+                                @click="viewResults" 
+                                class="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors flex items-center"
+                            >
+                                <i class="fas fa-eye mr-2"></i>
+                                View Detailed Results
+                            </button>
+                            <button 
+                                @click="resetScraping" 
+                                class="px-6 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700 transition-colors flex items-center"
+                            >
+                                <i class="fas fa-refresh mr-2"></i>
+                                New Scraping
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-8">
+                    <div class="bg-white rounded-lg shadow-lg p-6 card-hover">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                            <i class="fas fa-info-circle text-blue-600 mr-3"></i>
+                            About This Tool
+                        </h3>
+                        
+                        <div class="space-y-4 text-sm text-gray-600">
+                            <p>This universal scraper is designed to extract property data from Lodgix-powered websites using multiple extraction methods:</p>
+                            
+                            <ul class="space-y-2 ml-4">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                                    <span>API endpoint detection and data extraction</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                                    <span>HTML/DOM parsing as fallback</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                                    <span>Property address and location extraction</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                                    <span>Comprehensive property details</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-lg p-6 card-hover">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                            <i class="fas fa-chart-bar text-purple-600 mr-3"></i>
+                            Extraction Methods
+                        </h3>
+                        
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-3 bg-blue-50 rounded-md">
+                                <div class="flex items-center">
+                                    <i class="fas fa-code text-blue-600 mr-2"></i>
+                                    <span class="text-sm font-medium">API Interception</span>
+                                </div>
+                                <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">Primary</span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-3 bg-green-50 rounded-md">
+                                <div class="flex items-center">
+                                    <i class="fas fa-code text-green-600 mr-2"></i>
+                                    <span class="text-sm font-medium">HTML Parsing</span>
+                                </div>
+                                <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Fallback</span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-3 bg-purple-50 rounded-md">
+                                <div class="flex items-center">
+                                    <i class="fas fa-search text-purple-600 mr-2"></i>
+                                    <span class="text-sm font-medium">Pattern Detection</span>
+                                </div>
+                                <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">Auto</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-lg p-6 card-hover">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                            <i class="fas fa-database text-orange-600 mr-3"></i>
+                            Data Extracted
+                        </h3>
+                        
+                        <div class="space-y-2 text-sm">
+                            <div class="flex items-center">
+                                <i class="fas fa-map-marker-alt text-red-500 mr-2"></i>
+                                <span>Property Addresses</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-home text-blue-500 mr-2"></i>
+                                <span>Property Details</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-image text-green-500 mr-2"></i>
+                                <span>Property Images</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-star text-yellow-500 mr-2"></i>
+                                <span>Ratings & Reviews</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-list text-purple-500 mr-2"></i>
+                                <span>Amenities & Features</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div v-if="showResults" class="mt-8 bg-white rounded-lg shadow-lg p-6 card-hover fade-in">
+                <h3 class="text-xl font-bold text-gray-800 mb-6 flex items-center">
+                    <i class="fas fa-table text-blue-600 mr-3"></i>
+                    Scraping Results
+                </h3>
+                
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">URL</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Title</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Address</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Details</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <tr v-for="(result, index) in results" :key="index" class="hover:bg-gray-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-blue-600">
+                                    <a :href="result.url" target="_blank" class="hover:underline" v-text="result.url.substring(0, 50) + '...'"></a>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <span v-if="result.result.ParseStatus === 'Success'" class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">
+                                        Success
+                                    </span>
+                                    <span v-else class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-800">
+                                        Error
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-900" v-text="result.result.Title || 'N/A'"></td>
+                                <td class="px-6 py-4 text-sm text-gray-900" v-text="result.result.FullAddress || 'N/A'"></td>
+                                <td class="px-6 py-4 text-sm text-gray-500">
+                                    <div v-if="result.result.Sleeps" class="flex items-center">
+                                        <i class="fas fa-bed mr-1"></i>
+                                        <span v-text="result.result.Sleeps"></span> guests
+                                    </div>
+                                    <div v-if="result.result.Bedrooms" class="flex items-center">
+                                        <i class="fas fa-door-open mr-1"></i>
+                                        <span v-text="result.result.Bedrooms"></span> bedrooms
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const { createApp } = Vue;
+
+        createApp({
+            data() {
+                return {
+                    urls: '',
+                    isScraping: false,
+                    currentTaskId: null,
+                    progress: {
+                        completed: 0,
+                        total: 0,
+                        status: 'idle'
+                    },
+                    results: [],
+                    showResults: false,
+                    scrapingComplete: false
+                }
+            },
+            computed: {
+                urlCount() {
+                    return this.urls.trim().split('\n').filter(url => url.trim()).length;
+                },
+                progressPercentage() {
+                    if (this.progress.total === 0) return 0;
+                    return (this.progress.completed / this.progress.total) * 100;
+                },
+                successCount() {
+                    return this.results.filter(r => r.result.ParseStatus === 'Success').length;
+                },
+                errorCount() {
+                    return this.results.filter(r => r.result.ParseStatus === 'Error').length;
+                },
+                totalCount() {
+                    return this.results.length;
+                }
+            },
+            methods: {
+                async loadSampleSites() {
+                    try {
+                        const response = await axios.get('/api/sites');
+                        this.urls = response.data.slice(0, 10).join('\n');
+                    } catch (error) {
+                        console.error('Error loading sample sites:', error);
+                    }
+                },
+                clearUrls() {
+                    this.urls = '';
+                },
+                async startScraping() {
+                    if (!this.urls.trim()) return;
+                    
+                    const urlList = this.urls.trim().split('\n').filter(url => url.trim());
+                    
+                    try {
+                        this.isScraping = true;
+                        this.scrapingComplete = false;
+                        this.showResults = false;
+                        
+                        const response = await axios.post('/api/scrape', {
+                            urls: urlList
+                        });
+                        
+                        this.currentTaskId = response.data.task_id;
+                        this.progress.total = urlList.length;
+                        this.progress.completed = 0;
+                        
+                        this.pollProgress();
+                    } catch (error) {
+                        console.error('Error starting scraping:', error);
+                        this.isScraping = false;
+                    }
+                },
+                async pollProgress() {
+                    if (!this.currentTaskId) return;
+                    
+                    try {
+                        const response = await axios.get(`/api/progress/${this.currentTaskId}`);
+                        this.progress = response.data;
+                        
+                        if (this.progress.status === 'completed') {
+                            this.isScraping = false;
+                            this.scrapingComplete = true;
+                            this.results = this.progress.results;
+                            this.showResults = true;
+                        } else if (this.progress.status === 'error') {
+                            this.isScraping = false;
+                            console.error('Scraping error:', this.progress.error);
+                        } else {
+                            setTimeout(() => this.pollProgress(), 1000);
+                        }
+                    } catch (error) {
+                        console.error('Error polling progress:', error);
+                        this.isScraping = false;
+                    }
+                },
+                async downloadResults() {
+                    if (!this.currentTaskId) return;
+                    
+                    try {
+                        const response = await axios.get(`/api/download/${this.currentTaskId}`, {
+                            responseType: 'blob'
+                        });
+                        
+                        const url = window.URL.createObjectURL(new Blob([response.data]));
+                        const link = document.createElement('a');
+                        link.href = url;
+                        link.setAttribute('download', `lodgix_scraping_results_${this.currentTaskId}.json`);
+                        document.body.appendChild(link);
+                        link.click();
+                        link.remove();
+                        window.URL.revokeObjectURL(url);
+                    } catch (error) {
+                        console.error('Error downloading results:', error);
+                    }
+                },
+                viewResults() {
+                    // Save results to localStorage for the results page
+                    localStorage.setItem('lastScrapingResults', JSON.stringify(this.results));
+                    // Open results page in new tab
+                    window.open('/results', '_blank');
+                },
+                resetScraping() {
+                    this.isScraping = false;
+                    this.scrapingComplete = false;
+                    this.showResults = false;
+                    this.results = [];
+                    this.progress = { completed: 0, total: 0, status: 'idle' };
+                    this.currentTaskId = null;
+                }
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>

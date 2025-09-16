@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lodgix Scraping Results</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        .image-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 0.5rem;
+            aspect-ratio: 1;
+        }
+        .image-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .image-item:hover img {
+            transform: scale(1.05);
+        }
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .status-success {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+        .status-error {
+            background-color: #fef2f2;
+            color: #dc2626;
+        }
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        .data-item {
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border-left: 4px solid #3b82f6;
+        }
+        .amenity-tag {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+            margin: 0.125rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div id="app">
+        <nav class="gradient-bg shadow-lg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-16">
+                    <div class="flex items-center">
+                        <i class="fas fa-chart-line text-white text-2xl mr-3"></i>
+                        <h1 class="text-white text-xl font-bold">Lodgix Scraping Results</h1>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button @click="goBack" class="text-white hover:text-gray-200 flex items-center">
+                            <i class="fas fa-arrow-left mr-2"></i>
+                            Back to Scraper
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+            <!-- Summary Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center card-hover">
+                    <div class="text-3xl font-bold text-blue-600" v-text="totalProperties"></div>
+                    <div class="text-sm text-gray-600">Total Properties</div>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center card-hover">
+                    <div class="text-3xl font-bold text-green-600" v-text="successfulProperties"></div>
+                    <div class="text-sm text-gray-600">Successful</div>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center card-hover">
+                    <div class="text-3xl font-bold text-red-600" v-text="failedProperties"></div>
+                    <div class="text-sm text-gray-600">Failed</div>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center card-hover">
+                    <div class="text-3xl font-bold text-purple-600" v-text="totalImages"></div>
+                    <div class="text-sm text-gray-600">Total Images</div>
+                </div>
+            </div>
+
+            <!-- Property Cards -->
+            <div class="space-y-8">
+                <div v-for="(property, index) in properties" :key="index" class="bg-white rounded-lg shadow-lg overflow-hidden card-hover fade-in">
+                    <!-- Property Header -->
+                    <div class="p-6 border-b border-gray-200">
+                        <div class="flex justify-between items-start">
+                            <div class="flex-1">
+                                <h2 class="text-2xl font-bold text-gray-800 mb-2" v-text="property.result.Title || 'Untitled Property'"></h2>
+                                <div class="flex items-center text-gray-600 mb-2">
+                                    <i class="fas fa-map-marker-alt mr-2"></i>
+                                    <span v-text="property.result.FullAddress || 'Address not available'"></span>
+                                </div>
+                                <div v-if="property.result.City || property.result.StateCode" class="flex items-center text-gray-500">
+                                    <i class="fas fa-city mr-2"></i>
+                                    <span v-text="getLocationString(property.result)"></span>
+                                </div>
+                            </div>
+                            <div class="flex flex-col items-end space-y-2">
+                                <span :class="getStatusClass(property.result.ParseStatus)" v-text="property.result.ParseStatus"></span>
+                                <div v-if="property.result.AverageRating" class="flex items-center text-yellow-500">
+                                    <i class="fas fa-star mr-1"></i>
+                                    <span v-text="property.result.AverageRating"></span>
+                                    <span v-if="property.result.NumRatings" class="text-gray-500 ml-1" v-text="'(' + property.result.NumRatings + ')'"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Property Details -->
+                    <div class="p-6">
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                            <!-- Main Content -->
+                            <div class="lg:col-span-2">
+                                <!-- Description -->
+                                <div v-if="property.result.Description" class="mb-6">
+                                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Description</h3>
+                                    <p class="text-gray-600" v-text="property.result.Description"></p>
+                                </div>
+
+                                <!-- Property Details Grid -->
+                                <div class="data-grid mb-6">
+                                    <div v-if="property.result.PropertyType" class="data-item">
+                                        <div class="flex items-center">
+                                            <i class="fas fa-home text-blue-600 mr-2"></i>
+                                            <span class="font-medium">Property Type</span>
+                                        </div>
+                                        <div class="text-gray-600" v-text="property.result.PropertyType"></div>
+                                    </div>
+                                    
+                                    <div v-if="property.result.Sleeps" class="data-item">
+                                        <div class="flex items-center">
+                                            <i class="fas fa-users text-blue-600 mr-2"></i>
+                                            <span class="font-medium">Sleeps</span>
+                                        </div>
+                                        <div class="text-gray-600" v-text="property.result.Sleeps + ' guests'"></div>
+                                    </div>
+                                    
+                                    <div v-if="property.result.Bedrooms" class="data-item">
+                                        <div class="flex items-center">
+                                            <i class="fas fa-bed text-blue-600 mr-2"></i>
+                                            <span class="font-medium">Bedrooms</span>
+                                        </div>
+                                        <div class="text-gray-600" v-text="property.result.Bedrooms"></div>
+                                    </div>
+                                    
+                                    <div v-if="property.result.Bathrooms" class="data-item">
+                                        <div class="flex items-center">
+                                            <i class="fas fa-bath text-blue-600 mr-2"></i>
+                                            <span class="font-medium">Bathrooms</span>
+                                        </div>
+                                        <div class="text-gray-600" v-text="property.result.Bathrooms"></div>
+                                    </div>
+                                    
+                                    <div v-if="property.result.Beds" class="data-item">
+                                        <div class="flex items-center">
+                                            <i class="fas fa-bed text-blue-600 mr-2"></i>
+                                            <span class="font-medium">Beds</span>
+                                        </div>
+                                        <div class="text-gray-600" v-text="property.result.Beds"></div>
+                                    </div>
+                                    
+                                    <div v-if="property.result.SqFt" class="data-item">
+                                        <div class="flex items-center">
+                                            <i class="fas fa-expand-arrows-alt text-blue-600 mr-2"></i>
+                                            <span class="font-medium">Square Feet</span>
+                                        </div>
+                                        <div class="text-gray-600" v-text="property.result.SqFt + ' sq ft'"></div>
+                                    </div>
+                                    
+                                    <div v-if="property.result.LatLon" class="data-item">
+                                        <div class="flex items-center">
+                                            <i class="fas fa-map-pin text-blue-600 mr-2"></i>
+                                            <span class="font-medium">Coordinates</span>
+                                        </div>
+                                        <div class="text-gray-600" v-text="property.result.LatLon.Latitude + ', ' + property.result.LatLon.Longitude"></div>
+                                    </div>
+                                    
+                                    <div v-if="property.result.AllowsPets !== null" class="data-item">
+                                        <div class="flex items-center">
+                                            <i class="fas fa-paw text-blue-600 mr-2"></i>
+                                            <span class="font-medium">Pets Allowed</span>
+                                        </div>
+                                        <div class="text-gray-600" v-text="property.result.AllowsPets ? 'Yes' : 'No'"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Amenities -->
+                                <div v-if="property.result.Ammenities && property.result.Ammenities.length > 0" class="mb-6">
+                                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Amenities</h3>
+                                    <div class="flex flex-wrap">
+                                        <span v-for="amenityGroup in property.result.Ammenities" :key="amenityGroup.Category">
+                                            <span v-for="amenity in amenityGroup.Values" :key="amenity.Title" class="amenity-tag" v-text="amenity.Title"></span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Images Sidebar -->
+                            <div v-if="property.result.AllImages && property.result.AllImages.Images.length > 0">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-3">Property Images</h3>
+                                <div class="image-gallery">
+                                    <div v-for="(image, imgIndex) in property.result.AllImages.Images.slice(0, 6)" :key="imgIndex" class="image-item">
+                                        <img :src="image.Url" :alt="image.AltText || 'Property image'" @error="handleImageError" loading="lazy">
+                                    </div>
+                                </div>
+                                <div v-if="property.result.AllImages.Images.length > 6" class="text-center mt-2">
+                                    <span class="text-sm text-gray-500" v-text="'+ ' + (property.result.AllImages.Images.length - 6) + ' more images'"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Property Footer -->
+                    <div class="px-6 py-4 bg-gray-50 border-t border-gray-200">
+                        <div class="flex justify-between items-center">
+                            <div class="text-sm text-gray-500">
+                                <span>Scraped on: </span>
+                                <span v-text="formatDate(property.timestamp)"></span>
+                            </div>
+                            <div class="flex space-x-2">
+                                <a :href="property.url" target="_blank" class="text-blue-600 hover:text-blue-800 text-sm">
+                                    <i class="fas fa-external-link-alt mr-1"></i>
+                                    View Original
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- No Results Message -->
+            <div v-if="properties.length === 0" class="text-center py-12">
+                <i class="fas fa-search text-gray-400 text-6xl mb-4"></i>
+                <h3 class="text-xl font-semibold text-gray-600 mb-2">No Properties Found</h3>
+                <p class="text-gray-500">No scraping results available to display.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const { createApp } = Vue;
+
+        createApp({
+            data() {
+                return {
+                    properties: [],
+                    taskId: null
+                }
+            },
+            computed: {
+                totalProperties() {
+                    return this.properties.length;
+                },
+                successfulProperties() {
+                    return this.properties.filter(p => p.result.ParseStatus === 'Success').length;
+                },
+                failedProperties() {
+                    return this.properties.filter(p => p.result.ParseStatus === 'Error').length;
+                },
+                totalImages() {
+                    return this.properties.reduce((total, property) => {
+                        return total + (property.result.AllImages?.Images?.length || 0);
+                    }, 0);
+                }
+            },
+            methods: {
+                getStatusClass(status) {
+                    return status === 'Success' ? 'status-badge status-success' : 'status-badge status-error';
+                },
+                getLocationString(property) {
+                    const parts = [];
+                    if (property.City) parts.push(property.City);
+                    if (property.StateCode) parts.push(property.StateCode);
+                    return parts.join(', ');
+                },
+                formatDate(timestamp) {
+                    return new Date(timestamp).toLocaleString();
+                },
+                handleImageError(event) {
+                    event.target.style.display = 'none';
+                },
+                goBack() {
+                    window.location.href = '/';
+                },
+                async loadResults() {
+                    // Get task ID from URL parameter
+                    const urlParams = new URLSearchParams(window.location.search);
+                    this.taskId = urlParams.get('taskId');
+                    
+                    if (this.taskId) {
+                        try {
+                            const response = await axios.get(`/api/results/${this.taskId}`);
+                            this.properties = response.data;
+                        } catch (error) {
+                            console.error('Error loading results:', error);
+                        }
+                    } else {
+                        // Try to load from localStorage if no task ID
+                        const savedResults = localStorage.getItem('lastScrapingResults');
+                        if (savedResults) {
+                            this.properties = JSON.parse(savedResults);
+                        }
+                    }
+                }
+            },
+            mounted() {
+                this.loadResults();
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>
+
+

@@ -1,0 +1,48 @@
+[
+  {
+    "url": "https://13acrestribe.com",
+    "result": {
+      "SourceKey": {
+        "WebsiteDomain": "13acrestribe.com",
+        "OtherId": "unknown"
+      },
+      "ParseStatus": "Success",
+      "ListingCreated": "2025-09-10T07:22:35.027452",
+      "Title": "allseasons3a.com",
+      "Description": null,
+      "PropertyType": null,
+      "MonthsHosting": null,
+      "Sleeps": null,
+      "Bathrooms": null,
+      "Bedrooms": null,
+      "Beds": null,
+      "SqFt": null,
+      "City": null,
+      "StateCode": null,
+      "LocationAccuracy": null,
+      "NumRatings": null,
+      "AverageRating": null,
+      "FullAddress": null,
+      "LatLon": null,
+      "HasPool": null,
+      "HasSki": null,
+      "Waterfront": null,
+      "HasFire": null,
+      "AllowsPets": null,
+      "PoolType": null,
+      "PetPolicy": null,
+      "PermitId": null,
+      "ThumbnailImageUrl": null,
+      "Rooms": [],
+      "Ammenities": [],
+      "AllImages": {
+        "CategoryId": null,
+        "CategoryName": "",
+        "Images": [],
+        "Highlights": []
+      },
+      "HouseRules": []
+    },
+    "timestamp": "2025-09-10T07:22:35.077827"
+  }
+]

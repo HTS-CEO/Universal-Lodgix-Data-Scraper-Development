@@ -1,0 +1,64 @@
+[
+  {
+    "url": "https://13acrestribe.com",
+    "result": {
+      "SourceKey": {
+        "WebsiteDomain": "13acrestribe.com",
+        "OtherId": "unknown"
+      },
+      "ParseStatus": "Success",
+      "ListingCreated": "2025-09-10T07:59:55.724765",
+      "Title": "13 Acres Retreat Glamping &amp; Mindfulness | Dripping Springs, Texas",
+      "Description": null,
+      "PropertyType": null,
+      "MonthsHosting": null,
+      "Sleeps": null,
+      "Bathrooms": null,
+      "Bedrooms": null,
+      "Beds": null,
+      "SqFt": null,
+      "City": null,
+      "StateCode": null,
+      "LocationAccuracy": "Specific",
+      "NumRatings": null,
+      "AverageRating": null,
+      "FullAddress": "802 Bell Springs Road",
+      "LatLon": {
+        "Latitude": 30.2828742,
+        "Longitude": -98.1030007
+      },
+      "HasPool": null,
+      "HasSki": null,
+      "Waterfront": null,
+      "HasFire": null,
+      "AllowsPets": null,
+      "PoolType": null,
+      "PetPolicy": null,
+      "PermitId": null,
+      "ThumbnailImageUrl": "https://static.wixstatic.com/media/30646eb34311104aba036a018b9a226b.png/v1/fill/w_23,h_23,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/30646eb34311104aba036a018b9a226b.png",
+      "Rooms": [],
+      "Ammenities": [],
+      "AllImages": {
+        "CategoryId": null,
+        "CategoryName": "All Images",
+        "Images": [
+          {
+            "Url": "https://static.wixstatic.com/media/30646eb34311104aba036a018b9a226b.png/v1/fill/w_23,h_23,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/30646eb34311104aba036a018b9a226b.png",
+            "AltText": ""
+          },
+          {
+            "Url": "https://static.wixstatic.com/media/01c3aff52f2a4dffa526d7a9843d46ea.png/v1/fill/w_23,h_23,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/01c3aff52f2a4dffa526d7a9843d46ea.png",
+            "AltText": ""
+          },
+          {
+            "Url": "https://static.wixstatic.com/media/bfcc84_a83f1286e8544941a38e5f3cbd0f9f0b~mv2.png",
+            "AltText": ""
+          }
+        ],
+        "Highlights": []
+      },
+      "HouseRules": []
+    },
+    "timestamp": "2025-09-10T07:59:55.923544"
+  }
+]

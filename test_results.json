@@ -1,0 +1,41 @@
+[
+  {
+    "url": "https://13acrestribe.com",
+    "status": "Success",
+    "title": "13 Acres Retreat Glamping & Mindfulness | Dripping Springs, Texas",
+    "address": "802 Bell Springs Road",
+    "city": "Dripping Springs",
+    "state": "TX",
+    "sleeps": null,
+    "bedrooms": 4,
+    "bathrooms": null,
+    "has_coordinates": true,
+    "has_images": true
+  },
+  {
+    "url": "https://agreatstay.com",
+    "status": "Success",
+    "title": "Welcome to A Great Stay... -",
+    "address": null,
+    "city": null,
+    "state": null,
+    "sleeps": null,
+    "bedrooms": null,
+    "bathrooms": null,
+    "has_coordinates": false,
+    "has_images": true
+  },
+  {
+    "url": "https://alohanarentals.com",
+    "status": "Success",
+    "title": "WHY CHOOSE US - AlohanaRentals.com",
+    "address": null,
+    "city": null,
+    "state": null,
+    "sleeps": null,
+    "bedrooms": null,
+    "bathrooms": null,
+    "has_coordinates": false,
+    "has_images": true
+  }
+]

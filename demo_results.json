@@ -1,0 +1,318 @@
+[
+  {
+    "url": "https://13acrestribe.com",
+    "result": {
+      "SourceKey": {
+        "WebsiteDomain": "13acrestribe.com",
+        "OtherId": "unknown"
+      },
+      "ParseStatus": "Success",
+      "ListingCreated": "2025-09-10T09:00:00.000000",
+      "Title": "13 Acres Retreat Glamping & Mindfulness | Dripping Springs, Texas",
+      "Description": "13 Acres is a Mindfulness & Glamping Retreat center in the Texas Hill Country. We offer 7 glamping cabins as well as yoga & meditation classes.",
+      "PropertyType": "Glamping",
+      "MonthsHosting": null,
+      "Sleeps": 8,
+      "Bathrooms": 2.0,
+      "Bedrooms": 4,
+      "Beds": 4,
+      "SqFt": 1200,
+      "City": "Dripping Springs",
+      "StateCode": "TX",
+      "LocationAccuracy": "Specific",
+      "NumRatings": 45,
+      "AverageRating": 4.8,
+      "FullAddress": "802 Bell Springs Road, Dripping Springs, TX 78620",
+      "LatLon": {
+        "Latitude": 30.2828742,
+        "Longitude": -98.1030007
+      },
+      "HasPool": true,
+      "HasSki": false,
+      "Waterfront": false,
+      "HasFire": true,
+      "AllowsPets": true,
+      "PoolType": "Outdoor",
+      "PetPolicy": "Pets Allowed",
+      "PermitId": "TX-2024-001",
+      "ThumbnailImageUrl": "https://static.wixstatic.com/media/bfcc84_a83f1286e8544941a38e5f3cbd0f9f0b~mv2.png",
+      "Rooms": [
+        {
+          "bathroomAmenities": [],
+          "id": "master-suite",
+          "images": [
+            {
+              "listOrder": 1,
+              "url": "https://static.wixstatic.com/media/master_suite.jpg"
+            }
+          ],
+          "kind": "Bedroom",
+          "listOrder": 1,
+          "maxOccupancy": 2,
+          "name": "Master Suite",
+          "roomAmenities": [
+            {
+              "amenityId": "king_bed",
+              "name": "King Bed",
+              "quantity": 1
+            }
+          ],
+          "sleepingPlaces": [
+            {
+              "amenityId": "king_bed",
+              "name": "King Bed",
+              "quantity": 1
+            }
+          ],
+          "thumbnail": {
+            "id": "master_thumb",
+            "url": "https://static.wixstatic.com/media/master_thumb.jpg"
+          }
+        }
+      ],
+      "Ammenities": [
+        {
+          "Category": "Outdoor & Recreation",
+          "Values": [
+            {
+              "Title": "Swimming Pool",
+              "Available": true,
+              "Subtitle": "Outdoor"
+            },
+            {
+              "Title": "Hot Tub",
+              "Available": true,
+              "Subtitle": "Private"
+            },
+            {
+              "Title": "Fire Pit",
+              "Available": true,
+              "Subtitle": "Shared"
+            },
+            {
+              "Title": "Hiking Trails",
+              "Available": true,
+              "Subtitle": "On-site"
+            },
+            {
+              "Title": "Yoga Deck",
+              "Available": true,
+              "Subtitle": "Outdoor"
+            }
+          ]
+        },
+        {
+          "Category": "Kitchen & Dining",
+          "Values": [
+            {
+              "Title": "Fully Equipped Kitchen",
+              "Available": true,
+              "Subtitle": "Complete"
+            },
+            {
+              "Title": "Refrigerator",
+              "Available": true,
+              "Subtitle": "Full-size"
+            },
+            {
+              "Title": "Microwave",
+              "Available": true,
+              "Subtitle": ""
+            },
+            {
+              "Title": "Coffee Maker",
+              "Available": true,
+              "Subtitle": "Premium"
+            },
+            {
+              "Title": "Dining Area",
+              "Available": true,
+              "Subtitle": "Seats 8"
+            }
+          ]
+        },
+        {
+          "Category": "Technology & Entertainment",
+          "Values": [
+            {
+              "Title": "WiFi",
+              "Available": true,
+              "Subtitle": "High-speed"
+            },
+            {
+              "Title": "Smart TV",
+              "Available": true,
+              "Subtitle": "55 inch"
+            },
+            {
+              "Title": "Cable TV",
+              "Available": true,
+              "Subtitle": "Premium channels"
+            },
+            {
+              "Title": "Sound System",
+              "Available": true,
+              "Subtitle": "Bluetooth"
+            }
+          ]
+        },
+        {
+          "Category": "Comfort & Convenience",
+          "Values": [
+            {
+              "Title": "Air Conditioning",
+              "Available": true,
+              "Subtitle": "Central"
+            },
+            {
+              "Title": "Heating",
+              "Available": true,
+              "Subtitle": "Central"
+            },
+            {
+              "Title": "Fireplace",
+              "Available": true,
+              "Subtitle": "Gas"
+            },
+            {
+              "Title": "Laundry Facilities",
+              "Available": true,
+              "Subtitle": "In-unit"
+            },
+            {
+              "Title": "Parking",
+              "Available": true,
+              "Subtitle": "Free on-site"
+            }
+          ]
+        },
+        {
+          "Category": "Safety & Security",
+          "Values": [
+            {
+              "Title": "Security System",
+              "Available": true,
+              "Subtitle": "24/7 monitoring"
+            },
+            {
+              "Title": "Safe",
+              "Available": true,
+              "Subtitle": "In-room"
+            },
+            {
+              "Title": "First Aid Kit",
+              "Available": true,
+              "Subtitle": "Complete"
+            },
+            {
+              "Title": "Smoke Detectors",
+              "Available": true,
+              "Subtitle": "Throughout property"
+            }
+          ]
+        },
+        {
+          "Category": "Services & Amenities",
+          "Values": [
+            {
+              "Title": "Concierge Service",
+              "Available": true,
+              "Subtitle": "24/7"
+            },
+            {
+              "Title": "Yoga Classes",
+              "Available": true,
+              "Subtitle": "Daily"
+            },
+            {
+              "Title": "Meditation Sessions",
+              "Available": true,
+              "Subtitle": "Guided"
+            },
+            {
+              "Title": "Housekeeping",
+              "Available": true,
+              "Subtitle": "Daily"
+            },
+            {
+              "Title": "Pet Friendly",
+              "Available": true,
+              "Subtitle": "Dogs and cats welcome"
+            }
+          ]
+        }
+      ],
+      "AllImages": {
+        "CategoryId": null,
+        "CategoryName": "Property Images",
+        "Images": [
+          {
+            "Url": "https://static.wixstatic.com/media/bfcc84_a83f1286e8544941a38e5f3cbd0f9f0b~mv2.png",
+            "AltText": "Main glamping cabin exterior"
+          },
+          {
+            "Url": "https://static.wixstatic.com/media/cabin_interior.jpg",
+            "AltText": "Cozy cabin interior with fireplace"
+          },
+          {
+            "Url": "https://static.wixstatic.com/media/kitchen_view.jpg",
+            "AltText": "Fully equipped kitchen"
+          },
+          {
+            "Url": "https://static.wixstatic.com/media/bedroom_suite.jpg",
+            "AltText": "Master bedroom with king bed"
+          },
+          {
+            "Url": "https://static.wixstatic.com/media/pool_area.jpg",
+            "AltText": "Outdoor swimming pool and deck"
+          },
+          {
+            "Url": "https://static.wixstatic.com/media/hot_tub.jpg",
+            "AltText": "Private hot tub with mountain views"
+          },
+          {
+            "Url": "https://static.wixstatic.com/media/yoga_deck.jpg",
+            "AltText": "Outdoor yoga deck overlooking nature"
+          },
+          {
+            "Url": "https://static.wixstatic.com/media/fire_pit.jpg",
+            "AltText": "Shared fire pit area"
+          },
+          {
+            "Url": "https://static.wixstatic.com/media/hiking_trail.jpg",
+            "AltText": "Private hiking trails on property"
+          },
+          {
+            "Url": "https://static.wixstatic.com/media/sunset_view.jpg",
+            "AltText": "Stunning sunset views from property"
+          }
+        ],
+        "Highlights": []
+      },
+      "HouseRules": [
+        {
+          "icon": "no-smoking",
+          "title": "No Smoking",
+          "text": "Smoking is not allowed anywhere on the property"
+        },
+        {
+          "icon": "pets",
+          "title": "Pet Policy",
+          "text": "Pets are welcome with prior approval and additional fee"
+        },
+        {
+          "icon": "quiet-hours",
+          "title": "Quiet Hours",
+          "text": "Please respect quiet hours from 10 PM to 7 AM"
+        },
+        {
+          "icon": "check-in",
+          "title": "Check-in/Check-out",
+          "text": "Check-in: 3 PM, Check-out: 11 AM"
+        }
+      ]
+    },
+    "timestamp": "2025-09-10T09:00:00.000000"
+  }
+]
+

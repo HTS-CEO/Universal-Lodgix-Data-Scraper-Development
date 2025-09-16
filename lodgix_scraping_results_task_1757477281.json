@@ -1,0 +1,112 @@
+[
+  {
+    "url": "https://13acrestribe.com",
+    "result": {
+      "SourceKey": {
+        "WebsiteDomain": "13acrestribe.com",
+        "OtherId": "unknown"
+      },
+      "ParseStatus": "Success",
+      "ListingCreated": "2025-09-10T09:08:17.841097",
+      "Title": "13 Acres Retreat Glamping & Mindfulness | Dripping Springs, Texas",
+      "Description": "13 Acres is a Mindfulness & Glamping Retreat center in the Texas Hill Country. We offer 7 glamping cabins as well as yoga & meditation classes.",
+      "PropertyType": "Cabin",
+      "MonthsHosting": null,
+      "Sleeps": null,
+      "Bathrooms": null,
+      "Bedrooms": 4,
+      "Beds": 4,
+      "SqFt": null,
+      "City": "Dripping Springs",
+      "StateCode": "TX",
+      "LocationAccuracy": "Specific",
+      "NumRatings": null,
+      "AverageRating": null,
+      "FullAddress": "802 Bell Springs Road",
+      "LatLon": {
+        "Latitude": 30.2828742,
+        "Longitude": -98.1030007
+      },
+      "HasPool": null,
+      "HasSki": null,
+      "Waterfront": null,
+      "HasFire": null,
+      "AllowsPets": null,
+      "PoolType": null,
+      "PetPolicy": null,
+      "PermitId": null,
+      "ThumbnailImageUrl": "https://static.wixstatic.com/media/bfcc84_a83f1286e8544941a38e5f3cbd0f9f0b~mv2.png",
+      "Rooms": [],
+      "Ammenities": [
+        {
+          "Category": "Outdoor & Recreation",
+          "Values": [
+            {
+              "Title": "d?f.postMessage({type:\"preloadNamespaces",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "namespaces:l}):f.postMessage({type:\"preloadAllNamespaces",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "Pool",
+              "Available": true,
+              "Subtitle": null
+            }
+          ]
+        },
+        {
+          "Category": "Technology & Entertainment",
+          "Values": [
+            {
+              "Title": "viewerModel:r})=>a=>{a(o.O$).toConstantValue(t)",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "a(o.u6).toConstantValue(e)",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "a(o.lR).toConstantValue((0",
+              "Available": true,
+              "Subtitle": null
+            }
+          ]
+        },
+        {
+          "Category": "Services & Amenities",
+          "Values": [
+            {
+              "Title": "Bar",
+              "Available": true,
+              "Subtitle": null
+            },
+            {
+              "Title": "Library",
+              "Available": true,
+              "Subtitle": null
+            }
+          ]
+        }
+      ],
+      "AllImages": {
+        "CategoryId": null,
+        "CategoryName": "Property Images",
+        "Images": [
+          {
+            "Url": "https://static.wixstatic.com/media/bfcc84_a83f1286e8544941a38e5f3cbd0f9f0b~mv2.png",
+            "AltText": ""
+          }
+        ],
+        "Highlights": []
+      },
+      "HouseRules": []
+    },
+    "timestamp": "2025-09-10T09:08:26.656803"
+  }
+]
